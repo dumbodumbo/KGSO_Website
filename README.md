@@ -62,7 +62,7 @@ These values are placeholders today and must be set by hand:
 |---|---|---|
 | Registration form URLs | `REGISTER_LINKS` (`internal`, `external`) in `js/register.js` | `'#'` shows a "Form link coming soon" toast; also drives the Schedule registration buttons |
 | Guidebook URL | `GUIDEBOOK_URL` in `js/schedule.js` | `'#'` shows "Guidebook coming soon" |
-| Study guide | `STUDY_GUIDE_URL` in `js/study-guide.js` | Upload the PDF as `assets/docs/KGSO_Study_Guide.pdf` (or paste a full `https://` link) and the NEW STUDY GUIDE banner, navbar link and Schedule button appear on their own. `''` hides them. `verify-refs.js` reports the PDF as missing until it is uploaded |
+| Study guide | `STUDY_GUIDE_URL` in `js/study-guide.js` | Currently `assets/docs/KGSO_XIII_Module_Study_Guide.pdf`. Point it at a PDF in `assets/docs/` (or a full `https://` link) and the STUDY GUIDES banner, navbar link and Schedule button appear on their own. `''` hides them. |
 | Production domain | `https://example.com` in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), `robots.txt`, `sitemap.xml` | Replace with the real origin |
 | Vendors | `VENDORS` at the top of `js/vendors.js` | Name, what they serve, stall, and which pixel snack shows on the crate |
 | Sponsors | the cards in `sponsors.html` | Name, plus a logo `<img>` in place of the "Logo" box |

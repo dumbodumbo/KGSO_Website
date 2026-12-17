@@ -14,7 +14,7 @@
  */
 
 /* ====== STUDY GUIDE LINK: file in assets/docs/ or a full https:// link ====== */
-const STUDY_GUIDE_URL = 'assets/docs/KGSO_Study_Guide.pdf';
+const STUDY_GUIDE_URL = 'assets/docs/KGSO_XIII_Module_Study_Guide.pdf';
 /* ============================================================================ */
 
 (function () {
