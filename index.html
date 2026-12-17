@@ -35,7 +35,8 @@
     }
   </script>
   <style>html.intro-pre{background:#000}html.intro-pre #hero{visibility:hidden}</style>
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/study-guide.css?v=1">
   <link rel="stylesheet" href="css/intro.css?v=10">
   <link rel="stylesheet" href="css/countdown.css?v=7">
   <link rel="stylesheet" href="css/video.css?v=5">
@@ -98,6 +99,7 @@
         <a href="#about">About</a>
         <a href="#modules">Modules</a>
         <a href="#schedule">Schedule</a>
+        <a class="nav-sg" href="#" target="_blank" rel="noopener noreferrer" data-study-guide hidden>Study guide<span class="sg-new">New</span></a>
         <a href="#legacy">Legacy</a>
         <a href="vendors.html">Vendors</a>
         <a href="sponsors.html">Sponsors</a>
@@ -307,6 +309,14 @@
             <svg class="sc-ico" viewBox="0 0 15 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h1v9H0zM1 0h4v1H1zM5 1h2v1H5zM1 10h4v1H1zM5 11h2v1H5zM7 2h1v10H7zM14 1h1v9h-1zM10 0h4v1h-4zM8 1h2v1H8zM10 10h4v1h-4zM8 11h2v1H8zM2 3h3v1H2zM2 5h3v1H2zM2 7h2v1H2zM10 3h3v1h-3zM10 5h3v1h-3zM11 7h2v1h-2z"/></svg>
             <span class="sc-div" aria-hidden="true"></span>
             <span class="sc-label"><strong>View guidebook</strong></span>
+            <svg class="sc-chev" viewBox="0 0 6 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1H0zM1 1h2v1H1zM2 2h2v1H2zM3 3h2v1H3zM4 4h2v1H4zM3 5h2v1H3zM2 6h2v1H2zM1 7h2v1H1zM0 8h2v1H0z"/></svg>
+          </a>
+          <a class="sc-btn sc-guide sc-study" href="#" target="_blank" rel="noopener noreferrer" data-study-guide hidden>
+            <span class="kx-bg" aria-hidden="true"><i></i><b></b><b></b></span>
+            <svg class="sc-ico" viewBox="0 0 15 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h1v9H0zM1 0h4v1H1zM5 1h2v1H5zM1 10h4v1H1zM5 11h2v1H5zM7 2h1v10H7zM14 1h1v9h-1zM10 0h4v1h-4zM8 1h2v1H8zM10 10h4v1h-4zM8 11h2v1H8zM2 3h3v1H2zM2 5h3v1H2zM2 7h2v1H2zM10 3h3v1h-3zM10 5h3v1h-3zM11 7h2v1h-2z"/></svg>
+            <span class="sc-div" aria-hidden="true"></span>
+            <span class="sc-label"><strong>Study guide</strong></span>
+            <span class="sg-new">New</span>
             <svg class="sc-chev" viewBox="0 0 6 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1H0zM1 1h2v1H1zM2 2h2v1H2zM3 3h2v1H3zM4 4h2v1H4zM3 5h2v1H3zM2 6h2v1H2zM1 7h2v1H1zM0 8h2v1H0z"/></svg>
           </a>
           <div class="sc-regs">
@@ -681,14 +691,25 @@
   </div>
   <div id="reg-toast" class="reg-toast" role="status" aria-live="polite"></div>
 
+  <!-- Study guide banner: hidden until js/study-guide.js finds the guide (body level so it sits above the intro logo) -->
+  <div id="sg-banner" class="sg-banner" hidden>
+    <a class="sg-link" href="#" target="_blank" rel="noopener noreferrer" data-study-guide hidden>
+      <span class="sg-new">New</span>
+      <span class="sg-msg">Study guide<span class="sg-long"> is out now</span></span>
+      <span class="sg-cta">Check it <svg viewBox="0 0 6 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1H0zM1 1h2v1H1zM2 2h2v1H2zM3 3h2v1H3zM4 4h2v1H4zM3 5h2v1H3zM2 6h2v1H2zM1 7h2v1H1zM0 8h2v1H0z"/></svg></span>
+    </a>
+    <button class="sg-close" type="button" aria-label="Hide study guide banner"><svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1H0zM4 0h1v1H4zM1 1h1v1H1zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM3 3h1v1H3zM0 4h1v1H0zM4 4h1v1H4z"/></svg></button>
+  </div>
+
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js" integrity="sha384-lgP6SKZeYZwy7E1FNW3+rGRX/lkJF6ipUUkyET+ZdEhxkLidIF0aewQq2LZaOJ2x" crossorigin="anonymous"></script>
   <script defer src="js/countdown.js?v=3"></script>
   <script defer src="js/intro.js?v=14"></script>
   <script defer src="js/transition.js?v=2"></script>
-  <script defer src="js/helmet-path.js?v=47"></script>
+  <script defer src="js/helmet-path.js?v=48"></script>
   <script defer src="js/nav.js?v=3"></script>
+  <script defer src="js/study-guide.js?v=1"></script>
   <script defer src="js/video.js?v=6"></script>
   <script defer src="js/modules.js?v=8"></script>
   <script defer src="js/register.js?v=3"></script>

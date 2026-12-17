@@ -36,6 +36,7 @@
     mover.appendChild(img);
     comp.appendChild(mover);
     document.body.appendChild(comp);
+    makeTopButton();
     if (!reduced) {
       trail = document.createElement('canvas');
       trail.id = 'companion-trail';
@@ -44,6 +45,36 @@
       tctx = trail.getContext('2d');
     }
   }
+
+  /* Tapping the parked helmet flies back to the top of the page. */
+  function makeTopButton() {
+    comp.removeAttribute('aria-hidden');
+    mover.setAttribute('role', 'button');
+    mover.setAttribute('tabindex', '0');
+    mover.setAttribute('aria-label', 'Back to top');
+    mover.title = 'Back to top';
+    function toTop(e) {
+      if (e) e.preventDefault();
+      if (window.scrollY < 2) return;
+      // smooth on all browsers, instant for reduced motion
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      mover.blur();
+    }
+    mover.addEventListener('click', toTop);
+    mover.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') toTop(e);
+    });
+  }
+
+  // Only clickable once it has left the logo (docked at the top it is just the "O").
+  var parked = null;
+  function setParked(on) {
+    if (!comp || on === parked) return;
+    parked = on;
+    comp.classList.toggle('is-parked', on);
+    mover.setAttribute('tabindex', on ? '0' : '-1');
+  }
+  function updateParked() { setParked(!!tl && tl.time() > D * 0.5); }
 
   function measure() {
     var slot = document.getElementById('o-slot').getBoundingClientRect();
@@ -158,6 +189,7 @@
       tl = buildMotion(m);
     }
     tl.progress(1).progress(clamp(window.scrollY / m.max, 0, 1));
+    updateParked();
     st = ScrollTrigger.create({
       animation: tl, start: 0, end: 'max', scrub: reduced ? true : SCRUB,
       onScrubComplete: snapTop, onLeaveBack: snapTop
@@ -208,6 +240,7 @@
   }
 
   function tick() {
+    updateParked();
     if (!tl) return;
     var k = clamp(tl.time() / D, 0, 1);
     var now = gsap.ticker.time;
@@ -269,7 +302,9 @@
     build();
     if (!reduced) gsap.ticker.add(tick);
     window.addEventListener('resize', onResize);
-    window.addEventListener('scroll', function () { requestAnimationFrame(snapTop); }, { passive: true });
+    window.addEventListener('scroll', function () {
+      requestAnimationFrame(function () { snapTop(); updateParked(); });
+    }, { passive: true });
     window.addEventListener('load', function () { ScrollTrigger.refresh(); build(); });
   }
 

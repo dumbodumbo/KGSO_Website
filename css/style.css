@@ -148,6 +148,16 @@ html.intro-hide #page { opacity: 0; visibility: hidden; }
   image-rendering: pixelated; user-select: none;
 }
 #companion-trail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 101; pointer-events: none; }
+/* parked on the right: tap it to fly back to the top (helmet-path.js) */
+#companion.is-parked .c-move { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#companion.is-parked .c-move::before { content: ''; position: absolute; inset: -30%; } /* bigger tap target */
+#companion .c-move:focus { outline: none; }
+#companion .c-move:focus-visible img { outline: 3px solid #fff; outline-offset: 6px; }
+#companion img { transition: scale .2s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) {
+  #companion.is-parked .c-move:hover img { scale: 1.12; }
+}
+#companion.is-parked .c-move:active img { scale: .94; }
 
 /* Compact nav: hamburger panel; desktop bar unchanged above 900px */
 @media (max-width: 900px) {
