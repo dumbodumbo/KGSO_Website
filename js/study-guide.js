@@ -10,7 +10,7 @@
  *      A full link (starting with https://) is shown straight away.
  * To hide everything again, set STUDY_GUIDE_URL to ''.
  *
- * Elements: [data-study-guide] get the link; the banner is #sg-banner.
+ * Elements: [data-study-guide] get the link; the banner is #sg-banner and stays on screen.
  */
 
 /* ====== STUDY GUIDE LINK: file in assets/docs/ or a full https:// link ====== */
@@ -21,15 +21,10 @@ const STUDY_GUIDE_URL = 'assets/docs/KGSO_XIII_Module_Study_Guide.pdf';
   'use strict';
 
   var root = document.documentElement;
-  var DISMISS_KEY = 'kgso_sg_dismissed';
   var url = (STUDY_GUIDE_URL || '').trim();
   if (!url || url === '#') return;
 
   var isExternal = /^https?:\/\//i.test(url);
-
-  function dismissed() {
-    try { return sessionStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
-  }
 
   function enable() {
     [].forEach.call(document.querySelectorAll('[data-study-guide]'), function (el) {
@@ -39,38 +34,56 @@ const STUDY_GUIDE_URL = 'assets/docs/KGSO_XIII_Module_Study_Guide.pdf';
     root.classList.add('has-study-guide');
 
     var banner = document.getElementById('sg-banner');
-    if (!banner || dismissed()) return;
+    if (!banner) return;
     banner.hidden = false;
-    // wait for the intro hand-off on the main page so the banner slides in with the navbar
+    // wait for the intro hand-off on the main page so the banner arrives with the navbar
     if (document.getElementById('intro') && !root.classList.contains('intro-done')) {
-      window.addEventListener('kgso:intro-complete', function () { show(banner); }, { once: true });
+      window.addEventListener('kgso:intro-complete', function () { show(); }, { once: true });
     } else {
-      show(banner);
+      show();
     }
-
-    var close = banner.querySelector('.sg-close');
-    if (close) close.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch (err) {}
-      root.classList.remove('sg-banner-on');
-      setTimeout(function () { banner.hidden = true; }, 300);
-    });
   }
 
-  function show(banner) {
+  /* The banner never hides. Its layout depends on the screen and on scrolling:
+   *  - top of a wide page: floating card (CSS default)
+   *  - portrait screens, or anywhere once scrolled (the logo has faded): ribbon under the navbar
+   *  - short portrait phones at the top: ribbon on the bottom edge (no room above the logo) */
+  var MODES = ['sg-ribbon', 'sg-ribbon-bottom'];
+  var mode = null, swapTimer = null;
+
+  function pickMode() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (window.scrollY > h * 0.4) return 'sg-ribbon';
+    if (w / h <= 0.8) return h <= 700 ? 'sg-ribbon-bottom' : 'sg-ribbon';
+    return '';
+  }
+
+  function applyMode(next) {
+    MODES.forEach(function (c) { root.classList.toggle(c, c === next); });
+    mode = next;
+  }
+
+  function show() {
     var bar = document.getElementById('navbar');
-    // phones: the ribbon sits just under the navbar, whatever its height
     function place() {
       if (bar) root.style.setProperty('--sg-top', Math.round(bar.getBoundingClientRect().bottom) + 'px');
     }
-    // the banner is a first-screen promo; it slides away once you scroll on
-    function onScroll() {
-      root.classList.toggle('sg-scrolled', window.scrollY > window.innerHeight * 0.4);
+    function update() {
+      place();
+      var next = pickMode();
+      if (next === mode) return;
+      // fade out, move, fade back in
+      clearTimeout(swapTimer);
+      root.classList.remove('sg-banner-on');
+      swapTimer = setTimeout(function () {
+        applyMode(next);
+        root.classList.add('sg-banner-on');
+      }, 300);
     }
-    place(); onScroll();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    place();
+    applyMode(pickMode());
+    window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, { passive: true });
     // next frame so the slide-in transition runs
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { place(); root.classList.add('sg-banner-on'); });
